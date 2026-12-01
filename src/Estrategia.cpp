@@ -116,17 +116,29 @@ void Estrategia::executarVerdeBBPP(){
     movimento.girar180();
     delay(1500);
   }
-  // else if(tipoVerde == sensorcor.VERDE_ZERO){
-  //   movimento.virarDireita();
-  //   for(100){
-  //     delay(1);
-  //     (sensorLinha.pbbb() or sensorLinha.ppbb() or sensorLinha.bpbb() or sensorLinha.);
-  //     break;
-  //   }
-  //   seguirLinha();
-  // }
+  else if(tipoVerde == sensorcor.VERDE_ZERO){
+    movimento.paraFrente();
+    delay(500);
+    movimento.virarDireita();
+    for(int i = 0; i < 1000; i++){
+      delay(3);
+      sensorLinha.ler();
+      if(sensorLinha.pbbb() or sensorLinha.ppbb() or sensorLinha.bpbb()){
+        break;
+      }
+    }
+    // seguirLinha();
+  }
 }
 
 void Estrategia::executarVerdePPBB(){
-
+  movimento.paraFrente();
+  movimento.virarEsquerda();
+  for(int i = 0; i < 1000; i++){
+      delay(3);
+      sensorLinha.ler();
+      if(sensorLinha.bbbp() or sensorLinha.bbpp() or sensorLinha.bbpb()){
+        break;
+      }
+    }
 }

@@ -7,7 +7,7 @@
 class Movimento {
   public:
     inline void paraFrente() {
-      robo.acionarMotores(85, 90); // (dir, esq)
+      robo.acionarMotores(65, 70); // (dir, esq)
     }
 
     inline void parar() {
@@ -15,19 +15,19 @@ class Movimento {
     }
 
     inline void virarDireita() {
-      robo.acionarMotores(-90, 90);
+      robo.acionarMotores(-70, 70);
     }
 
     inline void virarEsquerda() {
-      robo.acionarMotores(90, -90);
+      robo.acionarMotores(70, -70);
     }
 
     inline void paraTras() {
-      robo.acionarMotores(-90, -90);
+      robo.acionarMotores(-70, -70);
     }
 
     inline void girar180() {
-      robo.acionarMotores(90, -90);
+      robo.acionarMotores(70, -70);
       delay(2500);
       
     }
